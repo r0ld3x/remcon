@@ -23,6 +23,16 @@ Install the downloaded package:
 sudo pacman -U remcon-*.pkg.tar.zst
 ```
 
+### Or run the program directly
+
+Download `remcon` for the terminal, or `remcon-desktop` for the window. Nothing gets installed:
+
+```bash
+chmod +x remcon && ./remcon
+```
+
+`remcon-desktop` needs `webkit2gtk-4.1`, which the package would bring along.
+
 ### Build it yourself
 
 ```bash

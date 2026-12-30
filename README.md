@@ -28,6 +28,7 @@ The [feature list](docs/FEATURES.md) has the details and what works on which des
    | Windows 10 and 11 | `_x64-setup.exe` |
    | Any Linux | `.AppImage`: make it executable and open it |
    | Arch, EndeavourOS, Manjaro | `.pkg.tar.zst` |
+   | Arch, without installing | `remcon` (terminal) or `remcon-desktop` (window) |
    | Debian, Ubuntu, Mint | `.deb` |
    | Fedora, openSUSE | `.rpm` |
 

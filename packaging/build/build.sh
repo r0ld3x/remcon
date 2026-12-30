@@ -2,7 +2,7 @@
 # Build packages into dist/, in containers.
 # Usage: packaging/build/build.sh [linux] [arch] [windows]
 #   linux    .deb, .rpm, an AppImage for any distribution, and the plain command as .tar.gz
-#   arch     pacman package
+#   arch     pacman package, and the programs themselves: remcon and remcon-desktop
 #   windows  installer, and the plain command as .exe
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -40,6 +40,7 @@ for system in "${wanted[@]}"; do
     arch)
       run arch packaging/arch \
         'BUILDDIR=/src/target/container/arch/pkg PKGDEST=/src/dist makepkg -f --nodeps'
+      install -m755 target/container/arch/release/{remcon,remcon-desktop} -t dist
       ;;
     windows)
       rm -rf target/container/x86_64-pc-windows-gnu/release/bundle

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- The Arch programs `remcon` and `remcon-desktop` can be downloaded directly, without a package
+
 ## 0.1.0
 
 First version.

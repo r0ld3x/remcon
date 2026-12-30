@@ -10,6 +10,7 @@ cat <<EOF
 | Windows 10 and 11 | \`remcon_${v}_x64-setup.exe\` |
 | Any Linux | \`remcon-$v-x86_64.AppImage\`: make it executable and open it |
 | Arch, EndeavourOS, Manjaro | \`remcon-$v-1-x86_64.pkg.tar.zst\` |
+| Arch, without installing | \`remcon\` (terminal) or \`remcon-desktop\` (window): make it executable and run it |
 | Debian, Ubuntu, Mint | \`remcon_${v}_amd64.deb\` |
 | Fedora, openSUSE | \`remcon-$v-1.x86_64.rpm\` |
 | Terminal only | \`remcon-$v-linux-x86_64.tar.gz\`, \`remcon-$v-cli.exe\` |

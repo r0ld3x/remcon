@@ -21,7 +21,8 @@ targets=("$@")
 for t in "${targets[@]}"; do rustup target add "$([[ $t == armv7 ]] && echo armv7-linux-androideabi || echo "$t-linux-android")" >/dev/null; done
 
 [[ -d node_modules ]] || npm install --no-audit --no-fund
-npx tauri android build --apk --ci "${flags[@]}" --target "${targets[@]}"
+version="$(sed -n 's/^version = "\(.*\)"$/\1/p' ../../Cargo.toml)"
+npx tauri android build --apk --ci --config "{\"version\":\"$version\"}" "${flags[@]}" --target "${targets[@]}"
 
 mkdir -p ../../dist
 cp "src-tauri/gen/android/app/build/outputs/apk/universal/$mode/app-universal-$mode.apk" "../../dist/remcon-$mode.apk"

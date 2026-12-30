@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- The Android app shows its real version and is always signed with the same key, so updates
+  install over it. If you installed the app from 0.1.1, uninstall it once first.
+
 ## 0.1.1
 
 - The Arch programs `remcon` and `remcon-desktop` can be downloaded directly, without a package

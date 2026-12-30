@@ -24,7 +24,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       new: ${{ steps.version.outputs.new }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: version
         env:
           GH_TOKEN: ${{ github.token }}
@@ -44,9 +44,9 @@ jobs:
       matrix:
         system: [linux, arch, windows]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: packaging/build/build.sh ${{ matrix.system }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.system }}
           path: dist/*
@@ -59,11 +59,11 @@ jobs:
     env:
       NDK_VERSION: 30.0.16248370
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
@@ -79,15 +79,22 @@ jobs:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           if [[ -n "$KEYSTORE" ]]; then
-            mkdir -p ~/.android
-            base64 -d <<< "$KEYSTORE" > ~/.android/debug.keystore
+            base64 -d <<< "$KEYSTORE" > "$RUNNER_TEMP/release.keystore"
+            printf 'storeFile=%s\npassword=android\nkeyAlias=androiddebugkey\n' \
+              "$RUNNER_TEMP/release.keystore" > frontend/android/src-tauri/gen/android/keystore.properties
           else
             echo "::warning::ANDROID_KEYSTORE_BASE64 is not set, so this app is signed with a throwaway key and cannot be installed over an earlier one. See docs/RELEASING.md."
           fi
       - run: npm ci --no-audit --no-fund
         working-directory: frontend/android
       - run: frontend/android/build-android.sh aarch64 armv7 x86_64
-      - uses: actions/upload-artifact@v4
+      - name: Check version and signature
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml)"
+          key=()
+          if [[ -f "$RUNNER_TEMP/release.keystore" ]]; then key=("$RUNNER_TEMP/release.keystore" android); fi
+          packaging/build/check-apk.sh dist/remcon-release.apk "$version" "${key[@]}"
+      - uses: actions/upload-artifact@v7
         with:
           name: android
           path: dist/*.apk
@@ -103,8 +110,8 @@ jobs:
     env:
       VERSION: ${{ needs.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           path: files
           merge-multiple: true

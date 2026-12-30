@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>remcon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#17191c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script src="js/theme.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<svg hidden aria-hidden="true">
+  <defs>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.75"/><circle cx="8" cy="17" r="2.75"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M6.5 9.5h.01M10 9.5h.01M13.500 9.500h.01M17 9.500h.01M6.500 12.500h.01M17 12.500h.01M10 12.500h.01M13.500 12.500h.01M8.500 15.500h7"/></symbol>
+    <symbol id="i-media" viewBox="0 0 24 24"><path d="M9 17.500V6l10-2v11.500"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></symbol>
+    <symbol id="i-system" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.500" rx="2"/><path d="M8.500 20.500h7M12 16.500v4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M4.500 6v12l8-6zM16 6v12M20 6v12"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5.500v13l10-6.500zM19 5.500v13"/></symbol>
+    <symbol id="i-previous" viewBox="0 0 24 24"><path d="M18 5.500v13L8 12zM5 5.500v13"/></symbol>
+    <symbol id="i-volume-up" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM18.500 9v6M15.500 12h6"/></symbol>
+    <symbol id="i-volume-down" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 12h6"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7.500 12h9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.500 15.500L20 20"/></symbol>
+    <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M9 5.500h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9L3 12zM12 9.500l5 5M17 9.500l-5 5"/></symbol>
+    <symbol id="i-shift" viewBox="0 0 24 24"><path d="M12 4l8 8.500h-4.500V19h-7v-6.500H4z"/></symbol>
+    <symbol id="i-enter" viewBox="0 0 24 24"><path d="M19 6v6.500H6M10 8.500l-4 4 4 4"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5.500M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13.500M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5.500M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h13.500M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M11 18.500h2"/></symbol>
+  </defs>
+</svg>
+
+<section id="home" class="screen" hidden>
+  <div class="screen-top">
+    <h1>Laptops</h1>
+    <button class="icon-button" data-open="settings" type="button" aria-label="Settings"><svg><use href="#i-settings"/></svg></button>
+  </div>
+  <div class="screen-body">
+    <ul id="laptops" class="laptops"></ul>
+    <p id="noLaptops" class="lead" hidden>No laptop is paired with this phone yet. Add one to use this phone as its touchpad and keyboard.</p>
+    <button class="button primary wide" data-open="connect" type="button">Add a laptop</button>
+  </div>
+</section>
+
+<main id="remote" hidden>
+  <header class="top">
+    <button class="icon-button" data-back type="button" aria-label="Back to laptops"><svg><use href="#i-back"/></svg></button>
+    <button id="link" class="link" type="button">
+      <i class="led" aria-hidden="true"></i>
+      <span class="link-name" id="laptopName"></span>
+      <span class="link-state" id="linkState" role="status"></span>
+    </button>
+    <button class="icon-button" data-open="settings" type="button" aria-label="Settings"><svg><use href="#i-settings"/></svg></button>
+  </header>
+
+  <div class="deck">
+    <div class="trackpad">
+      <div id="pad" aria-label="Touchpad" role="application">
+        <div id="contacts" aria-hidden="true"></div>
+        <div id="padNote" hidden>
+          <p id="padTitle"></p>
+          <p id="padText"></p>
+          <button id="padAction" class="button" type="button" hidden></button>
+        </div>
+      </div>
+      <div class="clickers">
+        <button type="button" data-button="left" aria-label="Left button"></button>
+        <button type="button" data-button="middle" aria-label="Middle button"><i></i></button>
+        <button type="button" data-button="right" aria-label="Right button"></button>
+      </div>
+    </div>
+
+    <section id="panel" hidden></section>
+
+    <nav class="tools" aria-label="Controls">
+      <button type="button" data-panel="keyboard" aria-pressed="false"><svg><use href="#i-keyboard"/></svg><span>Keyboard</span></button>
+      <button type="button" data-panel="media" aria-pressed="false"><svg><use href="#i-media"/></svg><span>Media</span></button>
+      <button type="button" data-panel="system" aria-pressed="false"><svg><use href="#i-system"/></svg><span>System</span></button>
+      <button type="button" id="clickLock" aria-pressed="false"><svg><use href="#i-lock"/></svg><span>Click lock</span></button>
+    </nav>
+  </div>
+</main>
+
+<section id="connect" class="screen" hidden>
+  <div class="screen-top with-back">
+    <button class="icon-button" data-back type="button" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+    <h1>Add a laptop</h1>
+  </div>
+  <div class="screen-body">
+    <p class="lead">Turn on this phone's hotspot, join it from the laptop, and run <code>remcon</code> there. It shows a code.</p>
+    <button id="scan" class="button primary wide" type="button" hidden><svg><use href="#i-scan"/></svg>Scan the code</button>
+    <form id="manual" novalidate>
+      <h2 id="manualTitle">Enter it by hand</h2>
+      <label>Laptop address
+        <input id="address" inputmode="decimal" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="192.168.43.10">
+      </label>
+      <button id="find" class="button wide" type="button" hidden><svg><use href="#i-search"/></svg><span>Find it for me</span></button>
+      <div id="foundList" class="found" aria-live="polite"></div>
+      <label>PIN
+        <input id="pin" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000">
+      </label>
+      <p id="connectError" class="error" role="alert" hidden></p>
+      <button id="pairButton" class="button primary wide" type="submit">Connect</button>
+    </form>
+  </div>
+</section>
+
+<section id="settings" class="screen" hidden>
+  <div class="screen-top with-back">
+    <button class="icon-button" data-back type="button" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+    <h1>Settings</h1>
+  </div>
+  <div class="screen-body" id="settingsBody"></div>
+</section>
+
+<section id="scanner" hidden>
+  <div class="scan-window" aria-hidden="true"></div>
+  <p>Point the camera at the code on your laptop</p>
+  <button id="cancelScan" class="button" type="button">Cancel</button>
+</section>
+
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

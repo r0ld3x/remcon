@@ -1,0 +1,27 @@
+# remcon configuration. Copy to ~/.config/remcon/config.toml.
+# Everything is optional; these are the defaults.
+
+port = 47800
+
+# Name shown on the phone. Defaults to the hostname.
+# name = "My laptop"
+
+# Use only this network interface instead of finding one automatically.
+# This also turns off access through Tailscale, unless you name its interface.
+# interface = "wlan0"
+
+# auto, portal (KDE/GNOME Wayland), x11, wlroots (Sway/Hyprland), dry-run
+backend = "auto"
+
+pairing_minutes = 10
+max_events_per_second = 600
+
+# Change what an action does, or add your own. New actions show up on the phone
+# after it reconnects. Use either `keys` or `command`.
+
+# [actions.screenshot]
+# keys = ["META", "SHIFT", "S"]
+
+[actions.terminal]
+label = "Terminal"
+keys = ["CTRL", "ALT", "T"]

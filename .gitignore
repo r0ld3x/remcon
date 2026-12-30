@@ -1,0 +1,25 @@
+# Build output
+/target/
+/dist/
+/packaging/arch/pkg/
+/packaging/arch/src/
+*.pkg.tar.zst
+node_modules/
+/frontend/android/src-tauri/gen/schemas/
+/frontend/desktop/gen/
+
+# Signing keys and private settings: never commit these
+*.jks
+*.keystore
+keystore.properties
+key.properties
+local.properties
+.env
+.env.*
+
+# Editors and systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+[package]
+name = "remcon-app"
+description = "Phone client for remcon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "remcon_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+if-addrs = "0.13"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tokio = { version = "1", features = ["net", "io-util", "time", "macros", "sync"] }
+
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+tauri-plugin-barcode-scanner = "2"

@@ -1,0 +1,12 @@
+{
+  "name": "remcon-app",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri",
+    "android:build": "tauri android build --apk --target aarch64",
+    "android:dev": "tauri android dev"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

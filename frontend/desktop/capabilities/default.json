@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The window only calls remcon's own commands",
+  "windows": ["main"],
+  "permissions": []
+}

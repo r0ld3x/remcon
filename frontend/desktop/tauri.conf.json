@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "remcon",
+  "identifier": "dev.remcon.desktop",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "remcon",
+        "width": 860,
+        "height": 640,
+        "minWidth": 380,
+        "minHeight": 480,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "rpm",
+      "appimage",
+      "nsis"
+    ],
+    "publisher": "remcon",
+    "category": "Utility",
+    "shortDescription": "Use a phone as this computer's touchpad, mouse and keyboard",
+    "icon": [
+      "../android/src-tauri/icons/32x32.png",
+      "../android/src-tauri/icons/128x128.png",
+      "../android/src-tauri/icons/128x128@2x.png",
+      "../android/src-tauri/icons/icon.ico"
+    ],
+    "linux": {
+      "deb": {
+        "files": {
+          "/usr/bin/remcon": "../../target/container/release/remcon",
+          "/usr/share/applications/dev.remcon.Server.desktop": "../../packaging/build/dev.remcon.Server.desktop",
+          "/usr/share/doc/remcon/config.example.toml": "../../packaging/config.example.toml"
+        },
+        "recommends": [
+          "xdg-desktop-portal"
+        ]
+      },
+      "rpm": {
+        "files": {
+          "/usr/bin/remcon": "../../target/container/release/remcon",
+          "/usr/share/applications/dev.remcon.Server.desktop": "../../packaging/build/dev.remcon.Server.desktop",
+          "/usr/share/doc/remcon/config.example.toml": "../../packaging/config.example.toml"
+        },
+        "recommends": [
+          "xdg-desktop-portal"
+        ]
+      }
+    }
+  }
+}

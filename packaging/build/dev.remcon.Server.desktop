@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=remcon
+Comment=Use a phone as this computer's touchpad, mouse and keyboard
+Exec=remcon-desktop
+Icon=remcon-desktop
+Terminal=false
+NoDisplay=true
+Categories=Utility;
+StartupWMClass=dev.remcon.Server

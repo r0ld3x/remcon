@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>remcon</title>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-state="starting">
+
+<header>
+  <span class="led"></span>
+  <h1 id="status" role="status">Starting</h1>
+  <button id="stop" class="danger" type="button" hidden>Stop control</button>
+</header>
+
+<main>
+  <section id="stage" aria-label="Connection">
+    <div id="codeView" hidden>
+      <div class="plate"><svg id="qr" role="img" aria-label="Pairing code to scan with your phone"><path/></svg></div>
+      <div class="manual">
+        <h2>Scan with your phone</h2>
+        <p>Use the remcon app, or the phone's camera to open it in Chrome.</p>
+        <dl>
+          <dt>Address</dt><dd id="address"></dd>
+          <dt id="awayLabel" hidden>From anywhere</dt><dd id="away" hidden></dd>
+          <dt>PIN</dt><dd id="pin"></dd>
+        </dl>
+        <p class="quiet"><span id="left"></span></p>
+      </div>
+    </div>
+
+    <div id="message" hidden>
+      <h2 id="messageTitle"></h2>
+      <p id="messageText"></p>
+      <button id="messageAction" class="primary" type="button"></button>
+    </div>
+  </section>
+
+  <aside>
+    <section id="firewall" hidden>
+      <h2>Your firewall blocks phones</h2>
+      <p>remcon can open its port for this network. Your computer asks for your password.</p>
+      <button type="button" class="primary" data-open-firewall>Let phones connect</button>
+      <details>
+        <summary>Do it in a terminal instead</summary>
+        <pre id="fix" tabindex="0"></pre>
+        <button type="button" data-copy="fix">Copy command</button>
+      </details>
+    </section>
+
+    <section>
+      <div class="heading">
+        <h2>Phones</h2>
+        <button id="pair" type="button">Pair a phone</button>
+      </div>
+      <ul id="devices"></ul>
+      <p id="noDevices" class="quiet">Phones you pair appear here.</p>
+    </section>
+
+    <section>
+      <h2>This computer</h2>
+      <label><input type="checkbox" id="background"><span>Keep running when I close this window</span></label>
+      <label><input type="checkbox" id="autostart"><span>Start when I log in</span></label>
+    </section>
+
+    <details id="help">
+      <summary>Phone can't connect?</summary>
+      <p>Join the phone's hotspot from this computer. Both must be on the same network. To connect from elsewhere, use Tailscale on both.</p>
+      <p id="helpWindows" hidden>If you missed Windows' question about network access, or only allowed private networks, allow remcon here:</p>
+      <p id="helpLinux">If a firewall is on, it may block phones:</p>
+      <button type="button" data-open-firewall>Let phones connect</button>
+      <p class="quiet">Or run this yourself:</p>
+      <pre id="hint" tabindex="0"></pre>
+      <button type="button" data-copy="hint">Copy command</button>
+    </details>
+
+    <p id="elsewhere" class="quiet" hidden>remcon was already running, so this window controls that one. Closing the window does not stop it.</p>
+  </aside>
+</main>
+
+<p id="toast" role="alert" hidden></p>
+</body>
+</html>

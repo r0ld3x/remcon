@@ -1,0 +1,29 @@
+# Builds the source tree this file is in: cd packaging/arch && makepkg -si
+pkgname=remcon
+pkgver=$(sed -n 's/^version = "\(.*\)"$/\1/p' "$startdir/../../Cargo.toml")
+pkgrel=1
+pkgdesc="Use an Android phone as a wireless touchpad, mouse and keyboard"
+arch=(x86_64)
+license=(MIT)
+depends=(webkit2gtk-4.1 gtk3 libxkbcommon xdg-desktop-portal)
+makedepends=(cargo)
+optdepends=('libayatana-appindicator: tray icon'
+            'xdg-desktop-portal-kde: control on KDE Plasma'
+            'xdg-desktop-portal-gnome: control on GNOME')
+options=(!debug !lto)
+_root="$startdir/../.."
+
+build() {
+  cd "$_root"
+  cargo build --release --locked -p remcon -p remcon-desktop
+}
+
+package() {
+  cd "$_root"
+  local built="${CARGO_TARGET_DIR:-target}/release"
+  install -Dm755 "$built/remcon" "$built/remcon-desktop" -t "$pkgdir/usr/bin"
+  install -Dm644 packaging/dev.remcon.Server.desktop -t "$pkgdir/usr/share/applications"
+  install -Dm644 frontend/web/icon.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/remcon.svg"
+  install -Dm644 packaging/config.example.toml -t "$pkgdir/usr/share/doc/remcon"
+  install -Dm644 packaging/remcon.service -t "$pkgdir/usr/lib/systemd/user"
+}
